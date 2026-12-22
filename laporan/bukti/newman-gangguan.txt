@@ -1,0 +1,142 @@
+newman
+
+T3 Katalog Buku Lokal
+
+□ 3. Gangguan (server tiruan)
+└ HTTP 429 terus-menerus: mulai
+  POST http://127.0.0.1:8000/api/sync-logs [202 Accepted, 510B, 185ms]
+  √  Status 202
+  √  Header Location ada
+
+└ HTTP 429 terus-menerus: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/4 [200 OK, 493B, 160ms]
+
+Attempting to set next request to HTTP 429 terus-menerus: baca hasil
+
+└ HTTP 429 terus-menerus: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/4 [200 OK, 493B, 130ms]
+
+Attempting to set next request to HTTP 429 terus-menerus: baca hasil
+
+└ HTTP 429 terus-menerus: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/4 [200 OK, 574B, 128ms]
+  √  Status 200
+  √  Sinkronisasi gagal dan tercatat
+  √  error_message memuat HTTP 429 setelah 4 percobaan
+
+└ HTTP 429 lalu pulih: mulai
+  POST http://127.0.0.1:8000/api/sync-logs [202 Accepted, 512B, 167ms]
+  √  Status 202
+  √  Header Location ada
+
+└ HTTP 429 lalu pulih: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/5 [200 OK, 495B, 128ms]
+
+Attempting to set next request to HTTP 429 lalu pulih: baca hasil
+
+└ HTTP 429 lalu pulih: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/5 [200 OK, 697B, 147ms]
+  √  Status 200
+  √  Sinkronisasi berhasil
+
+└ HTTP 500: mulai
+  POST http://127.0.0.1:8000/api/sync-logs [202 Accepted, 510B, 164ms]
+  √  Status 202
+  √  Header Location ada
+
+└ HTTP 500: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/6 [200 OK, 493B, 174ms]
+
+Attempting to set next request to HTTP 500: baca hasil
+
+└ HTTP 500: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/6 [200 OK, 493B, 132ms]
+
+Attempting to set next request to HTTP 500: baca hasil
+
+└ HTTP 500: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/6 [200 OK, 493B, 136ms]
+
+Attempting to set next request to HTTP 500: baca hasil
+
+└ HTTP 500: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/6 [200 OK, 493B, 134ms]
+
+Attempting to set next request to HTTP 500: baca hasil
+
+└ HTTP 500: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/6 [200 OK, 578B, 147ms]
+  √  Status 200
+  √  Sinkronisasi gagal dan tercatat
+  √  error_message memuat HTTP 500 setelah 4 percobaan
+
+└ Timeout: mulai
+  POST http://127.0.0.1:8000/api/sync-logs [202 Accepted, 514B, 158ms]
+  √  Status 202
+  √  Header Location ada
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 497B, 138ms]
+
+Attempting to set next request to Timeout: baca hasil
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 497B, 147ms]
+
+Attempting to set next request to Timeout: baca hasil
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 497B, 146ms]
+
+Attempting to set next request to Timeout: baca hasil
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 497B, 161ms]
+
+Attempting to set next request to Timeout: baca hasil
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 497B, 149ms]
+
+Attempting to set next request to Timeout: baca hasil
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 497B, 152ms]
+
+Attempting to set next request to Timeout: baca hasil
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 497B, 152ms]
+
+Attempting to set next request to Timeout: baca hasil
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 497B, 148ms]
+
+Attempting to set next request to Timeout: baca hasil
+
+└ Timeout: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/7 [200 OK, 741B, 125ms]
+  √  Status 200
+  √  Sinkronisasi gagal dan tercatat
+  √  error_message memuat timeout setelah 4 percobaan
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 23 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 23 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                 19 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 19 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 33.9s                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 5.62kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 148ms [min: 125ms, max: 185ms, s.d.: 15ms] │
+└───────────────────────────────────────────────────────────────────┘

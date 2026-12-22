@@ -1,0 +1,127 @@
+newman
+
+T3 Katalog Buku Lokal
+
+□ 1. CRUD buku
+└ Tambah buku
+  POST http://127.0.0.1:8000/api/books [201 Created, 474B, 205ms]
+  √  Status 201
+
+└ Baca buku
+  GET http://127.0.0.1:8000/api/books/1 [200 OK, 424B, 135ms]
+  √  Status 200
+  √  Judul sesuai
+
+└ Ganti buku
+  PUT http://127.0.0.1:8000/api/books/1 [200 OK, 422B, 173ms]
+  √  Status 200
+  √  Judul berubah
+
+└ Ubah sebagian
+  PATCH http://127.0.0.1:8000/api/books/1 [200 OK, 422B, 136ms]
+  √  Status 200
+  √  Hanya tahun yang berubah
+
+└ Cari buku
+  GET http://127.0.0.1:8000/api/books?search=Pemimpi [200 OK, 953B, 178ms]
+  √  Status 200
+  √  Ada hasil
+
+└ Tolak input tidak valid
+  POST http://127.0.0.1:8000/api/books [422 Unprocessable Content, 486B, 139ms]
+  √  Status 422
+  √  Judul wajib
+
+└ Hapus buku
+  DELETE http://127.0.0.1:8000/api/books/1 [204 No Content, 247B, 125ms]
+  √  Status 204
+
+└ Buku terhapus tidak ditemukan
+  GET http://127.0.0.1:8000/api/books/1 [404 Not Found, 13.15kB, 142ms]
+  √  Status 404
+
+□ 2. Sinkronisasi Open Library
+└ Open Library langsung
+  GET https://openlibrary.org/search.json?q=laravel&limit=10&fields=key,title,author_name,first_publish_year [200 OK, 1.78kB, 971ms]
+  √  Status 200
+  √  Respons memuat docs
+
+└ Sinkronisasi pertama: mulai
+  POST http://127.0.0.1:8000/api/sync-logs [202 Accepted, 510B, 169ms]
+  √  Status 202
+  √  Header Location ada
+
+└ Sinkronisasi pertama: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/1 [200 OK, 493B, 147ms]
+  ┌
+  │ 'Using "postman.setNextRequest" is deprecated. Use "pm
+  │ .execution.setNextRequest()" instead.'
+  └
+
+Attempting to set next request to Sinkronisasi pertama: baca hasil
+
+└ Sinkronisasi pertama: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/1 [200 OK, 2.35kB, 135ms]
+  √  Status 200
+  √  Sinkronisasi berhasil
+  √  Ada data tersimpan
+
+└ Sinkronisasi ulang: mulai
+  POST http://127.0.0.1:8000/api/sync-logs [202 Accepted, 510B, 151ms]
+  √  Status 202
+  √  Header Location ada
+
+└ Sinkronisasi ulang: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/2 [200 OK, 2.35kB, 166ms]
+  √  Status 200
+  √  Sinkronisasi berhasil
+  √  Tidak ada duplikasi
+  √  Data lama diperbarui
+
+└ Konflik: buat versi lokal lebih baru
+  PATCH http://127.0.0.1:8000/api/books/2 [200 OK, 471B, 174ms]
+  √  Status 200
+
+└ Konflik: mulai
+  POST http://127.0.0.1:8000/api/sync-logs [202 Accepted, 510B, 173ms]
+  √  Status 202
+  √  Header Location ada
+
+└ Konflik: baca hasil
+  GET http://127.0.0.1:8000/api/sync-logs/3 [200 OK, 2.17kB, 135ms]
+  √  Status 200
+  √  Sinkronisasi berhasil
+  √  Satu buku dilewati
+
+└ Konflik: versi lokal bertahan
+  GET http://127.0.0.1:8000/api/books/2 [200 OK, 471B, 148ms]
+  √  Status 200
+  √  Judul lokal tidak tertimpa
+
+└ Tolak kata kunci pendek
+  POST http://127.0.0.1:8000/api/sync-logs [422 Unprocessable Content, 401B, 135ms]
+  √  Status 422
+
+└ Daftar log
+  GET http://127.0.0.1:8000/api/sync-logs [200 OK, 1.46kB, 168ms]
+  √  Status 200
+
+┌─────────────────────────┬─────────────────────┬────────────────────┐
+│                         │            executed │             failed │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              iterations │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│                requests │                  20 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│            test-scripts │                  20 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│      prerequest-scripts │                   5 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              assertions │                  36 │                  0 │
+├─────────────────────────┴─────────────────────┴────────────────────┤
+│ total run duration: 11.5s                                          │
+├────────────────────────────────────────────────────────────────────┤
+│ total data received: 24.18kB (approx)                              │
+├────────────────────────────────────────────────────────────────────┤
+│ average response time: 195ms [min: 125ms, max: 971ms, s.d.: 179ms] │
+└────────────────────────────────────────────────────────────────────┘

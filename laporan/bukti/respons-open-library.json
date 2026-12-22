@@ -1,0 +1,35 @@
+{
+    "numFound": 60,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 60,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "laravel",
+    "offset": null,
+    "docs": [
+        {
+            "author_name": [
+                "Sir Max Beerbohm"
+            ],
+            "first_publish_year": 2019,
+            "key": "/works/OL30423135W",
+            "title": "Laravel"
+        },
+        {
+            "author_name": [
+                "Sanjib Sinha"
+            ],
+            "first_publish_year": 2019,
+            "key": "/works/OL22070359W",
+            "title": "Beginning Laravel"
+        },
+        {
+            "author_name": [
+                "David Carr"
+            ],
+            "first_publish_year": 2021,
+            "key": "/works/OL27554202W",
+            "title": "Laravel"
+        }
+    ]
+}
