@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 
 #[Fillable(['external_id', 'title', 'author_name', 'first_publish_year', 'synced_at'])]
 class Book extends Model
@@ -50,8 +52,10 @@ class Book extends Model
      */
     public function saveLocalEdit(array $data): self
     {
-        $this->fill($data);
-        $this->synced_at = $this->external_id ? ($data['synced_at'] ?? now()) : null;
+        $this->fill(Arr::except($data, 'synced_at'));
+        // Klien boleh mengirim zona waktu apa pun, sedangkan kolom menyimpan waktu aplikasi.
+        $version = Carbon::parse($data['synced_at'] ?? now())->setTimezone(config('app.timezone'));
+        $this->synced_at = $this->external_id ? $version : null;
         $this->syncLog()->dissociate();
         $this->save();
 
