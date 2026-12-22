@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'open_library' => [
+        'base_url' => env('OPEN_LIBRARY_BASE_URL', 'https://openlibrary.org'),
+        'user_agent' => env('OPEN_LIBRARY_USER_AGENT', 'KatalogBukuLokal/1.0'),
+        'timeout' => (int) env('OPEN_LIBRARY_TIMEOUT', 15),
+    ],
+
 ];
