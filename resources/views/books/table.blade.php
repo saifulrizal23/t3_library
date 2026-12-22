@@ -1,6 +1,6 @@
 <div class="scroll">
     <table>
-        <thead><tr><th>Judul</th><th>Penulis</th><th class="num">Terbit</th><th>Terakhir sinkron</th></tr></thead>
+        <thead><tr><th>Judul</th><th>Penulis</th><th class="num">Terbit</th><th>Versi data</th></tr></thead>
         <tbody>
         @foreach ($books as $book)
             <tr>
